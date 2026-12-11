@@ -226,6 +226,7 @@ if search_keyword.strip():
       filtered["category"].str.contains(kw, case=False, na=False)
       | filtered["name"].str.contains(kw, case=False, na=False)
       | filtered["tags"].str.contains(kw, case=False, na=False)
+      | filtered["tip"].str.contains(kw, case=False, na=False)
   )
   filtered = filtered[mask]
 
@@ -281,8 +282,13 @@ else:
   filtered = filtered.sort_values(by="hybrid_score", ascending=False)
 
 st.markdown(f"##### 📋 2단계: 추천 리스트 확인 ({len(filtered)}곳)")
+show_all = st.checkbox(
+    f"전체 {len(filtered)}곳 모두 펼치기 (끄면 상위 15곳만 쾌적하게 표시)",
+    value=False,
+)
+display_df = filtered if show_all else filtered.head(15)
 
-for idx, row in filtered.iterrows():
+for idx, row in display_df.iterrows():
   with st.container(border=True):
     top1, top2 = st.columns([0.82, 0.18])
     with top1:
