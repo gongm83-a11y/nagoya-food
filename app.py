@@ -314,7 +314,8 @@ for idx, row in filtered.iterrows():
         f"{g_val:.1f} / 5.0" if g_val > 0 else "정보 없음",
         f"리뷰 {rev_cnt:,}개" if rev_cnt > 0 else "구글 기준",
     )
-
+    if pd.notna(row.get("tags")) and str(row["tags"]).strip():
+      st.markdown(f"**✨ 특징:** `{row['tags']}`")
     if pd.notna(row["tip"]) and str(row["tip"]).strip():
       st.info(f"💡 {row['tip']}")
 
